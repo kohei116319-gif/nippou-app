@@ -6,470 +6,160 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日報アプリ">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2d7a4f">
 <title>日報アプリ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --green: #2d7a4f;
-  --green-dark: #1e5c39;
-  --green-light: #e8f5ee;
-  --green-mid: #a8d9bc;
-  --amber: #9a6000;
-  --amber-light: #fff8e6;
-  --blue: #1a5fa8;
-  --blue-light: #e8f0fb;
-  --blue-mid: #b5d4f4;
-  --text-primary: #1a1a1a;
-  --text-secondary: #555;
-  --text-tertiary: #999;
-  --bg-primary: #fff;
-  --bg-secondary: #f5f5f3;
-  --bg-page: #f0f0ec;
-  --border: rgba(0,0,0,0.1);
-  --border-strong: rgba(0,0,0,0.18);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
-  --shadow-md: 0 2px 12px rgba(0,0,0,0.1);
+  --green: #2d7a4f; --green-dark: #1e5c39; --green-light: #e8f5ee; --green-mid: #a8d9bc;
+  --amber: #9a6000; --amber-light: #fff8e6;
+  --blue: #1a5fa8; --blue-light: #e8f0fb; --blue-mid: #b5d4f4;
+  --text-primary: #1a1a1a; --text-secondary: #555; --text-tertiary: #999;
+  --bg-primary: #fff; --bg-secondary: #f5f5f3; --bg-page: #f0f0ec;
+  --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.18);
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07); --shadow-md: 0 2px 12px rgba(0,0,0,0.1);
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --green: #4caf7d;
-    --green-dark: #3d9468;
-    --green-light: #0d2b1a;
-    --green-mid: #1e4d30;
-    --amber: #f0a843;
-    --amber-light: #2a1f00;
-    --blue: #6ea8f0;
-    --blue-light: #0d1e35;
-    --blue-mid: #1e3a5f;
-    --text-primary: #f0f0ec;
-    --text-secondary: #aaa;
-    --text-tertiary: #666;
-    --bg-primary: #1e1e1c;
-    --bg-secondary: #252523;
-    --bg-page: #141412;
-    --border: rgba(255,255,255,0.1);
-    --border-strong: rgba(255,255,255,0.18);
-    --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
-    --shadow-md: 0 2px 12px rgba(0,0,0,0.4);
+    --green: #4caf7d; --green-dark: #3d9468; --green-light: #0d2b1a; --green-mid: #1e4d30;
+    --amber: #f0a843; --amber-light: #2a1f00;
+    --blue: #6ea8f0; --blue-light: #0d1e35; --blue-mid: #1e3a5f;
+    --text-primary: #f0f0ec; --text-secondary: #aaa; --text-tertiary: #666;
+    --bg-primary: #1e1e1c; --bg-secondary: #252523; --bg-page: #141412;
+    --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.18);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.3); --shadow-md: 0 2px 12px rgba(0,0,0,0.4);
   }
 }
+html, body { height: 100%; overscroll-behavior: none; }
+body { font-family: 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif; background: var(--bg-page); color: var(--text-primary); display: flex; justify-content: center; }
+#app-shell { width: 100%; max-width: 480px; min-height: 100vh; background: var(--bg-page); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+* { -webkit-tap-highlight-color: transparent; }
 
-body {
-  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
-  background: var(--bg-page);
-  color: var(--text-primary);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 0;
-}
-
-#app-shell {
-  width: 100%;
-  max-width: 480px;
-  min-height: 100vh;
-  background: var(--bg-page);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-/* ── Topbar ── */
-.topbar {
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: var(--shadow-sm);
-}
-.topbar-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.topbar { background: var(--bg-primary); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; box-shadow: var(--shadow-sm); }
+.topbar-title { font-size: 16px; font-weight: 700; }
 .topbar-sub { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
 .topbar-logo { display: flex; align-items: center; gap: 8px; }
-.logo-mark {
-  width: 32px; height: 32px;
-  background: var(--green);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-}
-.logo-mark svg { color: #fff; }
+.logo-mark { width: 32px; height: 32px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
 
-/* ── Tab bar ── */
-.tab-bar {
-  background: var(--bg-primary);
-  border-top: 1px solid var(--border);
-  display: flex;
-  padding: 6px 0 max(env(safe-area-inset-bottom, 0px), 6px);
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  box-shadow: 0 -1px 8px rgba(0,0,0,0.06);
-}
-.tab-btn {
-  flex: 1;
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  cursor: pointer; border: none; background: none;
-  padding: 4px 0;
-  color: var(--text-tertiary);
-  font-size: 10px; font-family: inherit; font-weight: 500;
-  transition: color .15s;
-}
+.tab-bar { background: var(--bg-primary); border-top: 1px solid var(--border); display: flex; padding: 6px 0; padding-bottom: max(env(safe-area-inset-bottom), 10px); position: sticky; bottom: 0; z-index: 10; box-shadow: 0 -1px 8px rgba(0,0,0,0.06); }
+.tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; border: none; background: none; padding: 4px 0; color: var(--text-tertiary); font-size: 10px; font-family: inherit; font-weight: 500; min-height: 48px; transition: color .15s; }
 .tab-btn.on { color: var(--green); }
 .tab-btn svg { width: 20px; height: 20px; }
 
-/* ── Screens ── */
 .screen { display: none; flex: 1; flex-direction: column; }
 .screen.active { display: flex; }
+.scroll-area { flex: 1; overflow-y: auto; padding: 14px 14px 24px; -webkit-overflow-scrolling: touch; }
 
-.scroll-area {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 14px 24px;
-}
-
-/* ── Cards ── */
-.card {
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow-sm);
-}
-.card-title {
-  font-size: 12px; font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase; letter-spacing: .04em;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 6px;
-}
-.card-body { font-size: 14px; color: var(--text-primary); line-height: 1.7; white-space: pre-wrap; }
-
+.card { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+.card-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.card-body { font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
 .today-card { border: 1.5px solid var(--green-mid); background: var(--green-light); }
 
-/* ── Badges ── */
-.badge {
-  display: inline-flex; align-items: center;
-  font-size: 11px; font-weight: 600;
-  padding: 3px 10px; border-radius: 20px;
-}
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
 .badge-ok { background: var(--green-light); color: var(--green); border: 1px solid var(--green-mid); }
 .badge-ng { background: var(--amber-light); color: var(--amber); border: 1px solid #e6c97a; }
 .badge-fb { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-mid); }
 
-/* ── Section label ── */
-.section-label {
-  font-size: 11px; font-weight: 700;
-  color: var(--text-tertiary);
-  letter-spacing: .06em; text-transform: uppercase;
-  margin: 18px 0 8px;
-}
+.section-label { font-size: 11px; font-weight: 700; color: var(--text-tertiary); letter-spacing: .06em; text-transform: uppercase; margin: 18px 0 8px; }
 
-/* ── Role switch ── */
-.role-switch {
-  display: flex; gap: 6px;
-  background: var(--bg-secondary);
-  border-radius: var(--radius-md);
-  padding: 4px;
-  margin-bottom: 14px;
-  border: 1px solid var(--border);
-}
-.role-btn {
-  flex: 1; padding: 8px 6px;
-  border-radius: var(--radius-sm);
-  border: none; background: transparent;
-  font-size: 13px; font-weight: 600; font-family: inherit;
-  color: var(--text-secondary);
-  cursor: pointer; transition: all .15s;
-}
+.role-switch { display: flex; gap: 6px; background: var(--bg-secondary); border-radius: var(--radius-md); padding: 4px; margin-bottom: 14px; border: 1px solid var(--border); }
+.role-btn { flex: 1; padding: 8px 6px; border-radius: var(--radius-sm); border: none; background: transparent; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-secondary); cursor: pointer; min-height: 44px; transition: all .15s; }
 .role-btn.active { background: var(--bg-primary); color: var(--green); box-shadow: var(--shadow-sm); }
 
-/* ── Report rows ── */
-.report-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  margin-bottom: 8px;
-  cursor: pointer;
-  transition: box-shadow .15s, transform .1s;
-  text-decoration: none;
-}
-.report-row:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
-.report-row:active { transform: translateY(0); }
-
+.report-row { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 8px; cursor: pointer; min-height: 64px; transition: box-shadow .15s; }
+.report-row:hover { box-shadow: var(--shadow-md); }
 .date-box { text-align: center; min-width: 38px; }
 .date-box .mon { font-size: 10px; color: var(--text-tertiary); }
-.date-box .day { font-size: 22px; font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+.date-box .day { font-size: 22px; font-weight: 700; line-height: 1.1; }
 .date-box .dow { font-size: 10px; color: var(--text-secondary); }
-
 .row-body { flex: 1; min-width: 0; }
-.row-body p { font-size: 13px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+.row-body p { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
 .row-badges { display: flex; gap: 4px; }
+.chevron { color: var(--text-tertiary); font-size: 18px; }
 
-.chevron { color: var(--text-tertiary); font-size: 18px; line-height: 1; }
-
-/* ── Form ── */
 .field-block { margin-bottom: 12px; }
-.field-label {
-  font-size: 13px; font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-  display: flex; align-items: center; gap: 7px;
-}
-.field-emoji { font-size: 15px; width: 20px; text-align: center; }
-.optional { font-size: 11px; color: var(--text-tertiary); font-weight: 400; margin-left: 2px; }
-
-textarea {
-  width: 100%;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 14px; font-family: inherit;
-  color: var(--text-primary);
-  background: var(--bg-primary);
-  resize: none; line-height: 1.6;
-  transition: border-color .15s, box-shadow .15s;
-}
-textarea:focus {
-  outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(45,122,79,.15);
-}
+.field-label { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+.optional { font-size: 11px; color: var(--text-tertiary); font-weight: 400; }
+textarea { width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 16px !important; font-family: inherit; color: var(--text-primary); background: var(--bg-primary); resize: none; line-height: 1.6; transition: border-color .15s, box-shadow .15s; }
+textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(45,122,79,.15); }
 textarea::placeholder { color: var(--text-tertiary); }
 
-/* ── Progress ── */
-.progress-wrap {
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  margin-bottom: 12px;
-}
+.progress-wrap { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 12px; }
 .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
 .progress-track { background: var(--bg-secondary); border-radius: 4px; height: 5px; overflow: hidden; }
 .progress-fill { height: 5px; background: var(--green); border-radius: 4px; transition: width .3s ease; }
 
-/* ── Buttons ── */
-.btn-primary {
-  width: 100%;
-  background: var(--green);
-  color: #fff;
-  border: none; border-radius: var(--radius-md);
-  padding: 12px;
-  font-size: 15px; font-weight: 700; font-family: inherit;
-  cursor: pointer; transition: background .15s, transform .1s;
-  letter-spacing: .02em;
-}
+.btn-primary { width: 100%; background: var(--green); color: #fff; border: none; border-radius: var(--radius-md); padding: 12px; font-size: 16px !important; font-weight: 700; font-family: inherit; cursor: pointer; min-height: 52px; transition: background .15s; }
 .btn-primary:hover { background: var(--green-dark); }
-.btn-primary:active { transform: scale(.98); }
 .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.btn-secondary { width: 100%; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 11px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; min-height: 48px; }
+.back-btn { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-secondary); background: none; border: none; cursor: pointer; font-family: inherit; min-height: 44px; padding: 10px 4px; }
 
-.btn-secondary {
-  width: 100%;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 11px;
-  font-size: 14px; font-weight: 600; font-family: inherit;
-  cursor: pointer; transition: background .15s;
-}
-.btn-secondary:hover { background: var(--bg-secondary); }
+.fb-block { background: var(--blue-light); border: 1px solid var(--blue-mid); border-radius: var(--radius-md); padding: 14px; margin-top: 6px; }
+.fb-who { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.fb-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
 
-.back-btn {
-  display: flex; align-items: center; gap: 4px;
-  font-size: 13px; color: var(--text-secondary);
-  background: none; border: none; cursor: pointer;
-  font-family: inherit; padding: 4px 0;
-}
-.back-btn:hover { color: var(--text-primary); }
-
-/* ── Feedback ── */
-.fb-block {
-  background: var(--blue-light);
-  border: 1px solid var(--blue-mid);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  margin-top: 6px;
-}
-.fb-who {
-  font-size: 12px; font-weight: 700;
-  color: var(--blue);
-  margin-bottom: 7px;
-  display: flex; align-items: center; gap: 6px;
-}
-.fb-text { font-size: 14px; color: var(--text-primary); line-height: 1.7; white-space: pre-wrap; }
-.fb-time { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; }
-
-/* ── Admin stats ── */
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.stat-card {
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 14px 12px; text-align: center;
-  box-shadow: var(--shadow-sm);
-}
-.stat-card .num { font-size: 28px; font-weight: 700; color: var(--text-primary); }
+.stat-card { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 12px; text-align: center; }
+.stat-card .num { font-size: 28px; font-weight: 700; }
 .stat-card .lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
-/* ── Divider ── */
 .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 
-/* ── Toast ── */
-.toast {
-  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-  background: #1a1a1a; color: #fff;
-  padding: 10px 20px; border-radius: 24px;
-  font-size: 13px; font-weight: 600;
-  opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 999;
-  white-space: nowrap; box-shadow: var(--shadow-md);
-}
+.toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 24px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 999; white-space: nowrap; box-shadow: var(--shadow-md); }
 .toast.show { opacity: 1; }
 
-/* ── Empty state ── */
-.empty-state {
-  text-align: center; padding: 40px 20px;
-  color: var(--text-tertiary); font-size: 13px; line-height: 2;
-}
-
-/* ── Tip ── */
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-tertiary); font-size: 13px; line-height: 2; }
 .tip { font-size: 11px; color: var(--text-tertiary); text-align: center; margin-top: 8px; }
 
-/* ── Today hero card ── */
-.today-hero {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px;
-}
-.today-hero-info .hero-label { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; }
+.today-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.today-hero-info .hero-label { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
 .today-hero-info .hero-date { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
-.today-action {
-  background: var(--green); color: #fff;
-  border: none; border-radius: var(--radius-md);
-  padding: 10px 16px;
-  font-size: 13px; font-weight: 700; font-family: inherit;
-  cursor: pointer; white-space: nowrap;
-  transition: background .15s;
-}
+.today-action { background: var(--green); color: #fff; border: none; border-radius: var(--radius-md); padding: 12px 18px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; min-height: 48px; transition: background .15s; }
 .today-action:hover { background: var(--green-dark); }
 .today-action.edit { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
-.today-action.edit:hover { background: var(--border); }
 
-/* ── Scrollbar ── */
+.loading-overlay { position: fixed; inset: 0; background: var(--bg-page); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 500; }
+.spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay p { font-size: 13px; color: var(--text-secondary); }
+
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-
-/* ── スマホ最適化 ── */
-html, body {
-  height: 100%;
-  overscroll-behavior: none;
-  -webkit-overflow-scrolling: touch;
-}
-textarea, input, select {
-  font-size: 16px !important;
-}
-.field-label { font-size: 14px; }
-.tab-btn { min-height: 48px; padding: 6px 0; }
-.report-row { min-height: 64px; padding: 14px; }
-.back-btn { min-height: 44px; padding: 10px 4px; }
-.role-btn { min-height: 44px; }
-.btn-primary { min-height: 52px; font-size: 16px !important; }
-.btn-secondary { min-height: 48px; }
-.today-action { min-height: 48px; padding: 12px 18px; }
-#app-shell { padding-top: env(safe-area-inset-top); }
-.tab-bar { padding-bottom: max(env(safe-area-inset-bottom), 10px); }
-.topbar {
-  padding-left: max(16px, env(safe-area-inset-left));
-  padding-right: max(16px, env(safe-area-inset-right));
-}
-* { -webkit-tap-highlight-color: transparent; }
-.card-body, .fb-text { user-select: text; -webkit-user-select: text; }
-.scroll-area { -webkit-overflow-scrolling: touch; }
-#pwa-banner {
-  display: none;
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--bg-primary);
-  border-top: 1px solid var(--border);
-  padding: 14px 16px max(env(safe-area-inset-bottom), 14px);
-  z-index: 200;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-}
-#pwa-banner.show { display: flex; align-items: center; gap: 12px; }
-.pwa-icon {
-  width: 44px; height: 44px; background: var(--green);
-  border-radius: 10px; display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.pwa-text { flex: 1; }
-.pwa-text strong { font-size: 13px; font-weight: 700; color: var(--text-primary); display: block; }
-.pwa-text small { font-size: 11px; color: var(--text-secondary); }
-.pwa-close {
-  font-size: 20px; color: var(--text-tertiary); background: none; border: none;
-  cursor: pointer; padding: 4px; line-height: 1;
-}
-.pwa-add {
-  background: var(--green); color: #fff;
-  border: none; border-radius: 8px;
-  padding: 8px 14px; font-size: 13px; font-weight: 700;
-  cursor: pointer; font-family: inherit; white-space: nowrap;
-}
-@media (max-width: 480px) {
-  #app-shell { max-width: 100%; }
-  .scroll-area { padding: 12px 12px 24px; }
-}
-@media (display-mode: standalone) {
-  #pwa-banner { display: none !important; }
-}
+@media (max-width: 480px) { #app-shell { max-width: 100%; } }
 </style>
 </head>
 <body>
 <div id="app-shell">
-
 <div class="toast" id="toast"></div>
 
-<!-- ======================================== -->
-<!-- 画面1: ダッシュボード（新卒）           -->
-<!-- ======================================== -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <p>データを読み込み中…</p>
+</div>
+
+<!-- 画面1: ダッシュボード -->
 <div class="screen active" id="screen-dash">
   <div class="topbar">
     <div class="topbar-logo">
       <div class="logo-mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
       </div>
       <div>
         <div class="topbar-title">日報アプリ</div>
-        <div class="topbar-sub" id="dash-username">松田</div>
+        <div class="topbar-sub">松田</div>
       </div>
     </div>
     <div style="font-size:12px;color:var(--text-secondary)" id="dash-date"></div>
   </div>
-
   <div class="scroll-area">
-    <!-- ロール切替 -->
     <div class="role-switch">
       <button class="role-btn active" onclick="setRole('user')">新卒画面</button>
       <button class="role-btn" onclick="setRole('admin')">管理者画面</button>
     </div>
-
-    <!-- 今日のカード -->
-    <div class="card today-card" id="today-card">
+    <div class="card today-card">
       <div class="today-hero">
         <div class="today-hero-info">
           <div class="hero-date" id="today-card-date"></div>
@@ -479,11 +169,9 @@ textarea, input, select {
         <button class="today-action" id="today-action-btn" onclick="goTo('screen-form')">日報を書く →</button>
       </div>
     </div>
-
-    <!-- 最新FB -->
     <div id="latest-fb-wrap" style="display:none">
       <div class="section-label">最新フィードバック</div>
-      <div class="card" onclick="viewReport(0,false)" style="cursor:pointer">
+      <div class="card" id="latest-fb-card" style="cursor:pointer">
         <div class="fb-block">
           <div class="fb-who">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
@@ -493,13 +181,10 @@ textarea, input, select {
         </div>
       </div>
     </div>
-
-    <!-- 過去一覧 -->
     <div class="section-label">過去の日報</div>
     <div id="report-list"></div>
     <div class="empty-state" id="empty-msg" style="display:none">📝 まだ日報がありません<br>最初の日報を書いてみましょう！</div>
   </div>
-
   <div class="tab-bar">
     <button class="tab-btn on" onclick="goTo('screen-dash')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
@@ -516,67 +201,53 @@ textarea, input, select {
   </div>
 </div>
 
-<!-- ======================================== -->
-<!-- 画面2: 日報入力フォーム                 -->
-<!-- ======================================== -->
+<!-- 画面2: 入力フォーム -->
 <div class="screen" id="screen-form">
   <div class="topbar">
     <button class="back-btn" onclick="goTo('screen-dash')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      戻る
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>戻る
     </button>
     <div style="text-align:right">
       <div class="topbar-title">今日の日報</div>
       <div class="topbar-sub" id="form-date"></div>
     </div>
   </div>
-
   <div class="scroll-area">
     <div class="progress-wrap">
-      <div class="progress-meta">
-        <span>入力進捗</span>
-        <span id="progress-text">0 / 4 項目</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-      </div>
+      <div class="progress-meta"><span>入力進捗</span><span id="progress-text">0 / 4 項目</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
     </div>
-
     <div class="field-block">
-      <div class="field-label"><span class="field-emoji">📋</span>今日やったこと</div>
+      <div class="field-label">📋 今日やったこと</div>
       <textarea id="f-did" rows="4" placeholder="取り組んだ業務・作業を書いてください" oninput="updateProgress()"></textarea>
     </div>
     <div class="field-block">
-      <div class="field-label"><span class="field-emoji">💡</span>学んだこと・気づき</div>
+      <div class="field-label">💡 学んだこと・気づき</div>
       <textarea id="f-learned" rows="4" placeholder="新しく気づいたこと、学んだことを書いてください" oninput="updateProgress()"></textarea>
     </div>
     <div class="field-block">
-      <div class="field-label"><span class="field-emoji">✅</span>うまくいったこと</div>
+      <div class="field-label">✅ うまくいったこと</div>
       <textarea id="f-well" rows="4" placeholder="今日うまくできたこと、良かったことを書いてください" oninput="updateProgress()"></textarea>
     </div>
     <div class="field-block">
-      <div class="field-label"><span class="field-emoji">🔧</span>課題・改善したいこと</div>
+      <div class="field-label">🔧 課題・改善したいこと</div>
       <textarea id="f-issues" rows="4" placeholder="難しかったこと、明日改善したいことを書いてください" oninput="updateProgress()"></textarea>
     </div>
     <div class="field-block">
-      <div class="field-label"><span class="field-emoji">📝</span>その他・明日の目標<span class="optional">（任意）</span></div>
+      <div class="field-label">📝 その他・明日の目標 <span class="optional">（任意）</span></div>
       <textarea id="f-other" rows="3" placeholder="明日やること、相談したいことなど"></textarea>
     </div>
-
     <button class="btn-primary" id="submit-btn" onclick="saveReport()">日報を提出する</button>
-    <div class="tip">入力内容はこのブラウザに保存されます</div>
+    <div class="tip">データはFirebaseに保存され、青木さんと共有されます</div>
     <div style="height:8px"></div>
   </div>
 </div>
 
-<!-- ======================================== -->
-<!-- 画面3: 日報詳細（新卒）                 -->
-<!-- ======================================== -->
+<!-- 画面3: 詳細（新卒） -->
 <div class="screen" id="screen-detail">
   <div class="topbar">
     <button class="back-btn" id="detail-back" onclick="goTo('screen-dash')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      戻る
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>戻る
     </button>
     <div style="text-align:right">
       <div class="topbar-title">日報詳細</div>
@@ -586,14 +257,11 @@ textarea, input, select {
   <div class="scroll-area" id="detail-content"></div>
 </div>
 
-<!-- ======================================== -->
-<!-- 画面4: 一覧（新卒）                     -->
-<!-- ======================================== -->
+<!-- 画面4: 一覧（新卒） -->
 <div class="screen" id="screen-list">
   <div class="topbar">
     <button class="back-btn" onclick="goTo('screen-dash')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      戻る
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>戻る
     </button>
     <div class="topbar-title">過去の日報</div>
     <div style="width:40px"></div>
@@ -601,51 +269,40 @@ textarea, input, select {
   <div class="scroll-area" id="list-content"></div>
 </div>
 
-<!-- ======================================== -->
-<!-- 画面5: 管理ダッシュボード               -->
-<!-- ======================================== -->
+<!-- 画面5: 管理ダッシュボード -->
 <div class="screen" id="screen-admin">
   <div class="topbar">
     <div class="topbar-logo">
       <div class="logo-mark" style="background:var(--blue)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
       </div>
-      <div>
-        <div class="topbar-title">管理ダッシュボード</div>
-
-      </div>
+      <div><div class="topbar-title">管理ダッシュボード</div></div>
     </div>
     <button onclick="setRole('user')" style="font-size:12px;color:var(--text-secondary);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600">新卒画面へ</button>
   </div>
-
   <div class="scroll-area">
     <div class="stat-grid">
       <div class="stat-card"><div class="num" id="stat-total">0</div><div class="lbl">総提出数</div></div>
       <div class="stat-card"><div class="num" id="stat-nofb">0</div><div class="lbl">未FB件数</div></div>
     </div>
-
-    <div class="card" id="admin-today-card" style="margin-bottom:16px">
+    <div class="card" style="margin-bottom:16px">
       <div class="card-title">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         本日の提出状況
       </div>
       <div id="admin-today-content"></div>
     </div>
-
     <div class="section-label">日報一覧（全件）</div>
     <div id="admin-report-list"></div>
     <div class="empty-state" id="admin-empty" style="display:none">まだ日報がありません</div>
   </div>
 </div>
 
-<!-- ======================================== -->
-<!-- 画面6: 管理詳細 + FB入力               -->
-<!-- ======================================== -->
+<!-- 画面6: 管理詳細 + FB -->
 <div class="screen" id="screen-admin-detail">
   <div class="topbar">
-    <button class="back-btn" onclick="goTo('screen-admin');renderAdmin()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      戻る
+    <button class="back-btn" onclick="goTo('screen-admin')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>戻る
     </button>
     <div style="text-align:right">
       <div class="topbar-title">日報確認</div>
@@ -655,469 +312,258 @@ textarea, input, select {
   <div class="scroll-area" id="admin-detail-content"></div>
 </div>
 
-</div><!-- /#app-shell -->
+</div>
 
-<script>
-'use strict';
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
 
-/* ============================================================
-   データ管理
-============================================================ */
-const STORAGE_KEY = 'nippou_v2';
+/* ── Firebase設定 ── */
+const firebaseConfig = {
+  apiKey: "AIzaSyCFj3V-BnqzWGt6LvTxnS4l9A7VAhab5A0",
+  authDomain: "nippou-app-e2d0d.firebaseapp.com",
+  databaseURL: "https://nippou-app-e2d0d-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "nippou-app-e2d0d",
+  storageBucket: "nippou-app-e2d0d.firebasestorage.app",
+  messagingSenderId: "659994477030",
+  appId: "1:659994477030:web:40afa3367a5eb8336a1627"
+};
 
-function getReports() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-  catch { return []; }
-}
-function saveReports(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); }
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
-/* ============================================================
-   日付ユーティリティ
-============================================================ */
+/* ── ユーティリティ ── */
 const DAYS = ['日','月','火','水','木','金','土'];
-
-function todayStr() {
-  const d = new Date();
-  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
-}
+function todayStr() { const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 function pad(n) { return String(n).padStart(2,'0'); }
+function formatFull(s) { if(!s) return ''; const d=new Date(s+'T00:00:00'); return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+DAYS[d.getDay()]+'）'; }
+function formatShort(s) { const d=new Date(s+'T00:00:00'); return {mon:(d.getMonth()+1)+'月',day:d.getDate(),dow:DAYS[d.getDay()]}; }
+function esc(s) { if(!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>'); }
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function setLoading(on) { document.getElementById('loading').style.display = on?'flex':'none'; }
 
-function formatFull(s) {
-  if (!s) return '';
-  const d = new Date(s + 'T00:00:00');
-  return d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日（' + DAYS[d.getDay()] + '）';
-}
-function formatShort(s) {
-  const d = new Date(s + 'T00:00:00');
-  return { mon: (d.getMonth()+1) + '月', day: d.getDate(), dow: DAYS[d.getDay()] };
-}
-function formatTime(iso) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return (d.getMonth()+1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+/* ── データキャッシュ ── */
+let cache = [];
+
+/* ── Firebase リアルタイム監視 ── */
+const reportsRef = ref(db, 'reports');
+onValue(reportsRef, (snapshot) => {
+  const data = snapshot.val() || {};
+  cache = Object.values(data).sort((a,b) => b.date.localeCompare(a.date));
+  setLoading(false);
+  // 現在の画面を再描画
+  const active = document.querySelector('.screen.active');
+  if (active?.id === 'screen-dash') renderDash();
+  if (active?.id === 'screen-admin') renderAdmin();
+  if (active?.id === 'screen-list') renderList();
+});
+
+async function upsertReport(rec) {
+  await set(ref(db, 'reports/' + rec.date), rec);
 }
 
-/* ============================================================
-   画面遷移
-============================================================ */
-let currentRole = 'user';
-
+/* ── 画面遷移 ── */
 function goTo(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  // 各画面の初期化
   if (id === 'screen-dash') renderDash();
   if (id === 'screen-form') renderForm();
   if (id === 'screen-list') renderList();
   if (id === 'screen-admin') renderAdmin();
 }
+window.goTo = goTo;
 
 function setRole(role) {
-  currentRole = role;
-  const btns = document.querySelectorAll('.role-btn');
-  btns[0].classList.toggle('active', role === 'user');
-  btns[1].classList.toggle('active', role === 'admin');
-  goTo(role === 'admin' ? 'screen-admin' : 'screen-dash');
+  document.querySelectorAll('.role-btn').forEach((b,i)=>b.classList.toggle('active',i===(role==='user'?0:1)));
+  goTo(role==='admin'?'screen-admin':'screen-dash');
 }
+window.setRole = setRole;
 
-/* ============================================================
-   Toast
-============================================================ */
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-/* ============================================================
-   レポート行HTMLを生成
-============================================================ */
-function reportRowHTML(r, idx, onClickFn) {
+/* ── 共通rowHTML ── */
+function reportRowHTML(r, idx, fn) {
   const sd = formatShort(r.date);
-  const today = todayStr();
-  const isToday = r.date === today;
   const fbBadge = r.feedback ? '<span class="badge badge-fb" style="font-size:10px;padding:2px 8px">FB済</span>' : '';
-  const todayBadge = isToday ? '<span class="badge badge-ok" style="font-size:10px;padding:2px 8px">今日</span>' : '';
-  return `<div class="report-row" onclick="${onClickFn}(${idx})">
-    <div class="date-box">
-      <div class="mon">${sd.mon}</div>
-      <div class="day">${sd.day}</div>
-      <div class="dow">${sd.dow}</div>
-    </div>
-    <div class="row-body">
-      <p>${esc(r.did)}</p>
-      <div class="row-badges">${todayBadge}${fbBadge}</div>
-    </div>
+  const todayBadge = r.date===todayStr() ? '<span class="badge badge-ok" style="font-size:10px;padding:2px 8px">今日</span>' : '';
+  return `<div class="report-row" onclick="${fn}(${idx})">
+    <div class="date-box"><div class="mon">${sd.mon}</div><div class="day">${sd.day}</div><div class="dow">${sd.dow}</div></div>
+    <div class="row-body"><p>${esc(r.did)}</p><div class="row-badges">${todayBadge}${fbBadge}</div></div>
     <div class="chevron">›</div>
   </div>`;
 }
 
-/* ============================================================
-   画面1: ダッシュボード
-============================================================ */
+/* ── ダッシュボード ── */
 function renderDash() {
   const today = todayStr();
   document.getElementById('dash-date').textContent = formatFull(today);
   document.getElementById('today-card-date').textContent = formatFull(today);
-
-  const reports = getReports();
-  const todayRep = reports.find(r => r.date === today);
-
-  const lbl = document.getElementById('today-card-label');
-  const badge = document.getElementById('today-badge');
-  const btn = document.getElementById('today-action-btn');
-  const todayIdx = reports.findIndex(r => r.date === today);
-
+  const todayRep = cache.find(r=>r.date===today);
+  const todayIdx = cache.findIndex(r=>r.date===today);
+  const lbl=document.getElementById('today-card-label');
+  const badge=document.getElementById('today-badge');
+  const btn=document.getElementById('today-action-btn');
   if (todayRep) {
-    lbl.textContent = '今日の日報を提出済みです ✓';
-    badge.textContent = '提出済み';
-    badge.className = 'badge badge-ok';
-    btn.textContent = '確認・編集';
-    btn.className = 'today-action edit';
-    btn.onclick = () => viewReport(todayIdx, false);
+    lbl.textContent='今日の日報を提出済みです ✓';
+    badge.textContent='提出済み'; badge.className='badge badge-ok';
+    btn.textContent='確認・編集'; btn.className='today-action edit';
+    btn.onclick=()=>viewReport(todayIdx,false);
   } else {
-    lbl.textContent = '今日の日報を書こう';
-    badge.textContent = '未提出';
-    badge.className = 'badge badge-ng';
-    btn.textContent = '日報を書く →';
-    btn.className = 'today-action';
-    btn.onclick = () => goTo('screen-form');
+    lbl.textContent='今日の日報を書こう';
+    badge.textContent='未提出'; badge.className='badge badge-ng';
+    btn.textContent='日報を書く →'; btn.className='today-action';
+    btn.onclick=()=>goTo('screen-form');
   }
-
-  // 最新FB
-  const fbRep = reports.find(r => r.feedback);
+  const fbRep = cache.find(r=>r.feedback);
   const fbWrap = document.getElementById('latest-fb-wrap');
   if (fbRep) {
-    fbWrap.style.display = 'block';
-    document.getElementById('latest-fb-text').textContent = fbRep.feedback;
-  } else {
-    fbWrap.style.display = 'none';
-  }
-
-  // 一覧
-  const list = document.getElementById('report-list');
-  const empty = document.getElementById('empty-msg');
-  if (!reports.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  list.innerHTML = reports.map((r,i) => reportRowHTML(r, i, 'viewReport')).join('');
+    fbWrap.style.display='block';
+    document.getElementById('latest-fb-text').textContent=fbRep.feedback;
+    document.getElementById('latest-fb-card').onclick=()=>viewReport(cache.indexOf(fbRep),false);
+  } else fbWrap.style.display='none';
+  const list=document.getElementById('report-list');
+  const empty=document.getElementById('empty-msg');
+  if (!cache.length) { list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML=cache.map((r,i)=>reportRowHTML(r,i,'viewReport')).join('');
 }
 
-/* ============================================================
-   画面2: 入力フォーム
-============================================================ */
+/* ── フォーム ── */
 function renderForm() {
   const today = todayStr();
   document.getElementById('form-date').textContent = formatFull(today);
-  const reports = getReports();
-  const existing = reports.find(r => r.date === today);
-  const ids = ['f-did','f-learned','f-well','f-issues','f-other'];
-  const keys = ['did','learned','well','issues','other'];
-  ids.forEach((id,i) => {
-    document.getElementById(id).value = existing ? (existing[keys[i]] || '') : '';
+  const existing = cache.find(r=>r.date===today);
+  ['did','learned','well','issues','other'].forEach(k=>{
+    document.getElementById('f-'+k).value = existing?(existing[k]||''):'';
   });
-  const submitBtn = document.getElementById('submit-btn');
-  submitBtn.textContent = existing ? '日報を更新する' : '日報を提出する';
+  document.getElementById('submit-btn').textContent = existing?'日報を更新する':'日報を提出する';
   updateProgress();
 }
+window.renderForm = renderForm;
 
 function updateProgress() {
-  const vals = ['f-did','f-learned','f-well','f-issues'].map(id => document.getElementById(id).value.trim());
-  const n = vals.filter(Boolean).length;
-  document.getElementById('progress-text').textContent = n + ' / 4 項目';
-  document.getElementById('progress-fill').style.width = (n / 4 * 100) + '%';
+  const n=['f-did','f-learned','f-well','f-issues'].filter(id=>document.getElementById(id).value.trim()).length;
+  document.getElementById('progress-text').textContent=n+' / 4 項目';
+  document.getElementById('progress-fill').style.width=(n/4*100)+'%';
 }
+window.updateProgress = updateProgress;
 
-function saveReport() {
-  const did     = document.getElementById('f-did').value.trim();
-  const learned = document.getElementById('f-learned').value.trim();
-  const well    = document.getElementById('f-well').value.trim();
-  const issues  = document.getElementById('f-issues').value.trim();
-  const other   = document.getElementById('f-other').value.trim();
-
-  if (!did || !learned || !well || !issues) {
-    alert('📋💡✅🔧 の4項目をすべて入力してください');
-    return;
-  }
-
-  const today = todayStr();
-  const reports = getReports();
-  const idx = reports.findIndex(r => r.date === today);
-  const rec = {
-    date: today, did, learned, well, issues, other,
-    feedback: idx >= 0 ? reports[idx].feedback : null,
-    savedAt: new Date().toISOString()
-  };
-
-  if (idx >= 0) reports[idx] = rec;
-  else reports.unshift(rec);
-  saveReports(reports);
-
-  showToast(idx >= 0 ? '日報を更新しました' : '日報を提出しました！');
-  goTo('screen-dash');
+async function saveReport() {
+  const did=document.getElementById('f-did').value.trim();
+  const learned=document.getElementById('f-learned').value.trim();
+  const well=document.getElementById('f-well').value.trim();
+  const issues=document.getElementById('f-issues').value.trim();
+  const other=document.getElementById('f-other').value.trim();
+  if (!did||!learned||!well||!issues) { alert('📋💡✅🔧 の4項目をすべて入力してください'); return; }
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true; btn.textContent='保存中…';
+  const today=todayStr();
+  const existing=cache.find(r=>r.date===today);
+  const rec={date:today,did,learned,well,issues,other,feedback:existing?.feedback||null,savedAt:new Date().toISOString()};
+  try {
+    await upsertReport(rec);
+    showToast(existing?'日報を更新しました':'日報を提出しました！');
+    goTo('screen-dash');
+  } catch(e) {
+    alert('保存に失敗しました。再度お試しください。');
+    console.error(e);
+  } finally { btn.disabled=false; }
 }
+window.saveReport = saveReport;
 
-/* ============================================================
-   画面3: 詳細（新卒）
-============================================================ */
-const FIELDS = [
-  { key:'did',     label:'今日やったこと',     emoji:'📋' },
-  { key:'learned', label:'学んだこと・気づき', emoji:'💡' },
-  { key:'well',    label:'うまくいったこと',   emoji:'✅' },
-  { key:'issues',  label:'課題・改善したいこと', emoji:'🔧' },
-  { key:'other',   label:'その他・明日の目標', emoji:'📝' },
+/* ── 詳細（新卒） ── */
+const FIELDS=[
+  {key:'did',label:'今日やったこと',emoji:'📋'},
+  {key:'learned',label:'学んだこと・気づき',emoji:'💡'},
+  {key:'well',label:'うまくいったこと',emoji:'✅'},
+  {key:'issues',label:'課題・改善したいこと',emoji:'🔧'},
+  {key:'other',label:'その他・明日の目標',emoji:'📝'},
 ];
 
 function viewReport(idx, fromList) {
-  const reports = getReports();
-  const r = reports[idx];
-  if (!r) return;
-
-  document.getElementById('detail-date').textContent = formatFull(r.date);
-  document.getElementById('detail-back').onclick = () => goTo(fromList ? 'screen-list' : 'screen-dash');
-
-  const fieldHTML = FIELDS
-    .filter(f => r[f.key])
-    .map(f => `<div class="card">
-      <div class="card-title">${f.emoji} ${f.label}</div>
-      <div class="card-body">${esc(r[f.key])}</div>
-    </div>`).join('');
-
-  const fbHTML = r.feedback
-    ? `<div class="fb-block">
-        <div class="fb-who">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          メンター 青木
-        </div>
-        <div class="fb-text">${esc(r.feedback)}</div>
-      </div>`
-    : `<div style="text-align:center;color:var(--text-tertiary);font-size:13px;padding:20px 0">
-        まだフィードバックはありません
-      </div>`;
-
-  const editBtn = r.date === todayStr()
-    ? `<button class="btn-secondary" onclick="goTo('screen-form')" style="margin-top:4px">この日報を編集する</button>` : '';
-
-  document.getElementById('detail-content').innerHTML =
-    fieldHTML +
-    '<hr class="divider">' +
-    '<div class="section-label">メンターからのフィードバック</div>' +
-    fbHTML + editBtn +
-    '<div style="height:20px"></div>';
-
+  const r=cache[idx]; if(!r) return;
+  document.getElementById('detail-date').textContent=formatFull(r.date);
+  document.getElementById('detail-back').onclick=()=>goTo(fromList?'screen-list':'screen-dash');
+  const fieldHTML=FIELDS.filter(f=>r[f.key]).map(f=>`<div class="card"><div class="card-title">${f.emoji} ${f.label}</div><div class="card-body">${esc(r[f.key])}</div></div>`).join('');
+  const fbHTML=r.feedback
+    ?`<div class="fb-block"><div class="fb-who"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>メンター 青木</div><div class="fb-text">${esc(r.feedback)}</div></div>`
+    :`<div style="text-align:center;color:var(--text-tertiary);font-size:13px;padding:20px 0">まだフィードバックはありません</div>`;
+  const editBtn=r.date===todayStr()?`<button class="btn-secondary" onclick="goTo('screen-form')" style="margin-top:4px">この日報を編集する</button>`:'';
+  document.getElementById('detail-content').innerHTML=fieldHTML+'<hr class="divider"><div class="section-label">メンターからのフィードバック</div>'+fbHTML+editBtn+'<div style="height:20px"></div>';
   goTo('screen-detail');
 }
+window.viewReport = viewReport;
 
-/* ============================================================
-   画面4: 一覧（新卒）
-============================================================ */
+/* ── 一覧（新卒） ── */
 function renderList() {
-  const reports = getReports();
-  const el = document.getElementById('list-content');
-  if (!reports.length) {
-    el.innerHTML = '<div class="empty-state">📝 まだ日報がありません</div>';
-    return;
-  }
-  el.innerHTML = reports.map((r,i) => reportRowHTML(r, i, 'viewReportFromList')).join('');
+  const el=document.getElementById('list-content');
+  if (!cache.length) { el.innerHTML='<div class="empty-state">📝 まだ日報がありません</div>'; return; }
+  el.innerHTML=cache.map((r,i)=>reportRowHTML(r,i,'viewReportFromList')).join('');
 }
-function viewReportFromList(idx) { viewReport(idx, true); }
+function viewReportFromList(idx) { viewReport(idx,true); }
+window.viewReportFromList = viewReportFromList;
 
-/* ============================================================
-   画面5: 管理ダッシュボード
-============================================================ */
+/* ── 管理ダッシュボード ── */
 function renderAdmin() {
-  const reports = getReports();
-  const today = todayStr();
-  const noFb = reports.filter(r => !r.feedback).length;
-
-  document.getElementById('stat-total').textContent = reports.length;
-  document.getElementById('stat-nofb').textContent = noFb;
-
-  const todayRep = reports.find(r => r.date === today);
-  const todayIdx = reports.findIndex(r => r.date === today);
-  const aToday = document.getElementById('admin-today-content');
-
-  if (todayRep) {
-    aToday.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-top:6px">
-      <span class="badge badge-ok">提出済み</span>
-      <button onclick="adminViewReport(${todayIdx})" style="font-size:13px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;font-family:inherit">確認する →</button>
-    </div>`;
-  } else {
-    aToday.innerHTML = `<div style="margin-top:6px"><span class="badge badge-ng">未提出</span></div>`;
-  }
-
-  const list = document.getElementById('admin-report-list');
-  const empty = document.getElementById('admin-empty');
-  if (!reports.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-
-  list.innerHTML = reports.map((r,i) => {
-    const sd = formatShort(r.date);
-    const isToday = r.date === today;
-    const badge = r.feedback
-      ? '<span class="badge badge-fb" style="font-size:10px;padding:2px 8px">FB済</span>'
-      : '<span class="badge badge-ng" style="font-size:10px;padding:2px 8px">未FB</span>';
-    const todayBadge = isToday ? '<span class="badge badge-ok" style="font-size:10px;padding:2px 8px">今日</span>' : '';
+  const today=todayStr();
+  document.getElementById('stat-total').textContent=cache.length;
+  document.getElementById('stat-nofb').textContent=cache.filter(r=>!r.feedback).length;
+  const todayRep=cache.find(r=>r.date===today);
+  const todayIdx=cache.findIndex(r=>r.date===today);
+  const aToday=document.getElementById('admin-today-content');
+  aToday.innerHTML=todayRep
+    ?`<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="badge badge-ok">提出済み</span><button onclick="adminViewReport(${todayIdx})" style="font-size:13px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;font-family:inherit">確認する →</button></div>`
+    :`<div style="margin-top:6px"><span class="badge badge-ng">未提出</span></div>`;
+  const list=document.getElementById('admin-report-list');
+  const empty=document.getElementById('admin-empty');
+  if (!cache.length) { list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML=cache.map((r,i)=>{
+    const sd=formatShort(r.date);
+    const badge=r.feedback?'<span class="badge badge-fb" style="font-size:10px;padding:2px 8px">FB済</span>':'<span class="badge badge-ng" style="font-size:10px;padding:2px 8px">未FB</span>';
+    const todayBadge=r.date===today?'<span class="badge badge-ok" style="font-size:10px;padding:2px 8px">今日</span>':'';
     return `<div class="report-row" onclick="adminViewReport(${i})">
-      <div class="date-box">
-        <div class="mon">${sd.mon}</div>
-        <div class="day">${sd.day}</div>
-        <div class="dow">${sd.dow}</div>
-      </div>
-      <div class="row-body">
-        <p>${esc(r.did)}</p>
-        <div class="row-badges">${todayBadge}${badge}</div>
-      </div>
+      <div class="date-box"><div class="mon">${sd.mon}</div><div class="day">${sd.day}</div><div class="dow">${sd.dow}</div></div>
+      <div class="row-body"><p>${esc(r.did)}</p><div class="row-badges">${todayBadge}${badge}</div></div>
       <div class="chevron">›</div>
     </div>`;
   }).join('');
 }
 
-/* ============================================================
-   画面6: 管理詳細 + FB入力
-============================================================ */
+/* ── 管理詳細 ── */
 function adminViewReport(idx) {
-  const reports = getReports();
-  const r = reports[idx];
-  if (!r) return;
-
-  document.getElementById('admin-detail-date').textContent = formatFull(r.date) + '　松田';
-
-  const fieldHTML = FIELDS
-    .filter(f => r[f.key])
-    .map(f => `<div class="card">
-      <div class="card-title">${f.emoji} ${f.label}</div>
-      <div class="card-body">${esc(r[f.key])}</div>
-    </div>`).join('');
-
-  const currentFbHTML = r.feedback
-    ? `<div class="fb-block" style="margin-bottom:12px">
-        <div class="fb-who" style="margin-bottom:5px">現在のフィードバック</div>
-        <div class="fb-text" style="font-size:13px">${esc(r.feedback)}</div>
-      </div>` : '';
-
-  const fbArea = `
-    <div class="section-label">${r.feedback ? 'フィードバックを編集する' : 'フィードバックを記入する'}</div>
-    <div class="card">
-      ${currentFbHTML}
-      <textarea id="admin-fb-input" rows="6"
-        placeholder="具体的なフィードバックほど成長につながります。&#10;&#10;例：「うまくいったこと」に書いてくれたテレアポの件、素晴らしいですね。断りが続いた時の切り替え方については、明日少し話しましょう！"
-      >${r.feedback ? esc(r.feedback) : ''}</textarea>
-      <div style="margin-top:10px">
-        <button class="btn-primary" onclick="saveFeedback(${idx})">${r.feedback ? 'フィードバックを更新する' : 'フィードバックを送信する'}</button>
-      </div>
-    </div>
-    <div style="height:24px"></div>`;
-
-  document.getElementById('admin-detail-content').innerHTML =
-    fieldHTML + '<hr class="divider">' + fbArea;
-
-  document.getElementById('screen-admin-detail').querySelector('.back-btn').onclick =
-    () => { goTo('screen-admin'); renderAdmin(); };
-
+  const r=cache[idx]; if(!r) return;
+  document.getElementById('admin-detail-date').textContent=formatFull(r.date)+'　松田';
+  const fieldHTML=FIELDS.filter(f=>r[f.key]).map(f=>`<div class="card"><div class="card-title">${f.emoji} ${f.label}</div><div class="card-body">${esc(r[f.key])}</div></div>`).join('');
+  const currentFbHTML=r.feedback?`<div class="fb-block" style="margin-bottom:12px"><div class="fb-who" style="margin-bottom:5px">現在のフィードバック</div><div class="fb-text" style="font-size:13px">${esc(r.feedback)}</div></div>`:'';
+  const fbArea=`<div class="section-label">${r.feedback?'フィードバックを編集する':'フィードバックを記入する'}</div><div class="card">${currentFbHTML}<textarea id="admin-fb-input" rows="6" placeholder="具体的なフィードバックを書いてください">${r.feedback||''}</textarea><div style="margin-top:10px"><button class="btn-primary" onclick="saveFeedback(${idx})">${r.feedback?'フィードバックを更新する':'フィードバックを送信する'}</button></div></div><div style="height:24px"></div>`;
+  document.getElementById('admin-detail-content').innerHTML=fieldHTML+'<hr class="divider">'+fbArea;
   goTo('screen-admin-detail');
 }
+window.adminViewReport = adminViewReport;
 
-function saveFeedback(idx) {
-  const text = document.getElementById('admin-fb-input').value.trim();
+async function saveFeedback(idx) {
+  const text=document.getElementById('admin-fb-input').value.trim();
   if (!text) { alert('フィードバックを入力してください'); return; }
-  const reports = getReports();
-  reports[idx].feedback = text;
-  saveReports(reports);
-  showToast('フィードバックを保存しました');
-  adminViewReport(idx);
-  renderAdmin();
-}
-
-/* ============================================================
-   HTMLエスケープ
-============================================================ */
-function esc(str) {
-  if (!str) return '';
-  return str
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/\n/g,'<br>');
-}
-
-/* ============================================================
-   サンプルデータ（初回のみ）
-============================================================ */
-function seedSample() {
-  if (localStorage.getItem('nippou_seeded_v2')) return;
-  const today = new Date();
-  const d = (offset) => {
-    const dd = new Date(today);
-    dd.setDate(dd.getDate() - offset);
-    return dd.getFullYear() + '-' + pad(dd.getMonth()+1) + '-' + pad(dd.getDate());
-  };
-  const samples = [
-    {
-      date: d(2),
-      did: 'Kintone研修に参加し、製品ラインナップの基礎を学んだ。午後はCRMの使い方をOJTで教えてもらった。',
-      learned: 'データを「見える化」する視点が大切だと気づいた。入力するだけでなく分析も重要。',
-      well: 'Kintoneの基本操作が思ったよりスムーズに習得できた。先輩への質問タイミングも改善してきた。',
-      issues: '製品の細かいスペック（成分・効果）がまだ頭に入らず、提案をイメージしにくい。',
-      other: '明日は製品一覧をノートにまとめ直す時間を取る。',
-      feedback: 'OJTの吸収が早くて良いですね！「見える化」という気づきはとても大切な視点です。製品知識は「肌質改善」と「リピート率向上」の2点を軸に覚えていきましょう。明日のまとめ、楽しみにしています！',
-      savedAt: new Date(today.getTime() - 2*86400000).toISOString()
-    },
-    {
-      date: d(1),
-      did: '先輩とテレアポのロールプレイ練習を5回実施。午後はサロン向け提案資料のテンプレートを見直した。',
-      learned: '最初の15秒で「相手の得になること」を先に伝えることが重要だと学んだ。',
-      well: '「声のトーンが自然で聞きやすい」と先輩に褒めてもらえた。少し自信になった。',
-      issues: 'スクリプトを読みながらだとぎこちなくなる。もっと自分の言葉でアレンジできるよう練習が必要。',
-      other: '明日は架電先の業態ごとにトークを考えてみる。',
-      feedback: null,
-      savedAt: new Date(today.getTime() - 1*86400000).toISOString()
-    }
-  ];
-  saveReports(samples);
-  localStorage.setItem('nippou_seeded_v2', '1');
-}
-
-/* ============================================================
-   初期化
-============================================================ */
-
-/* ============================================================
-   PWAバナー（iOSホーム追加促進）
-============================================================ */
-function dismissBanner() {
-  document.getElementById('pwa-banner').classList.remove('show');
-  sessionStorage.setItem('pwa_dismissed', '1');
-}
-function showPwaBannerIfNeeded() {
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const isStandalone = window.navigator.standalone === true;
-  const dismissed = sessionStorage.getItem('pwa_dismissed');
-  if (isIos && !isStandalone && !dismissed) {
-    setTimeout(() => {
-      document.getElementById('pwa-banner').classList.add('show');
-    }, 2000);
+  const btn=document.querySelector('#screen-admin-detail .btn-primary');
+  if (btn) { btn.disabled=true; btn.textContent='保存中…'; }
+  const r={...cache[idx], feedback:text};
+  try {
+    await upsertReport(r);
+    showToast('フィードバックを保存しました');
+    adminViewReport(idx);
+  } catch(e) {
+    alert('保存に失敗しました');
+  } finally {
+    if (btn) btn.disabled=false;
   }
 }
+window.saveFeedback = saveFeedback;
 
-seedSample();
-renderDash();
-showPwaBannerIfNeeded();
+/* ── 初期化 ── */
+setLoading(true);
+document.getElementById('dash-date').textContent = formatFull(todayStr());
+document.getElementById('today-card-date').textContent = formatFull(todayStr());
+
 </script>
-
-<!-- PWAホーム追加バナー（iOS Safari向け） -->
-<div id="pwa-banner">
-  <div class="pwa-icon">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
-  </div>
-  <div class="pwa-text">
-    <strong>ホーム画面に追加</strong>
-    <small>アプリとして使えます</small>
-  </div>
-  <button class="pwa-add" onclick="document.getElementById('pwa-banner').classList.remove('show')">追加方法を見る</button>
-  <button class="pwa-close" onclick="dismissBanner()">×</button>
-</div>
-
 </body>
 </html>
